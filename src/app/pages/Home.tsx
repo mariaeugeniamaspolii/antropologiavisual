@@ -209,7 +209,7 @@ export function Home() {
 
           {/* Two projects in asymmetric grid */}
           {featured.length > 1 && (
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
               {featured[1] && (
                 <FadeIn className="md:col-span-3">
                   <Link
@@ -249,7 +249,7 @@ export function Home() {
                 </FadeIn>
               )}
               {featured[2] && (
-                <FadeIn className="md:col-span-2" delay={0.1}>
+                <FadeIn className="md:col-span-3" delay={0.1}>
                   <Link
                     to={`/proyectos/${featured[2].slug}`}
                     className="group block relative overflow-hidden bg-secondary rounded-sm"

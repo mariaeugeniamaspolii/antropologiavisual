@@ -8,7 +8,7 @@ import { StatsHighlight } from '../components/StatsHighlight';
 import { Recognitions } from '../components/Recognitions';
 import { useGsapParallax, useGsapScrollFade } from '../hooks/useGsapParallax';
 
-import heroImg from '@/assets/home/hero.gif';
+import heroImg from '@/assets/home/hero.mp4';
 import bannerImg from '@/assets/home/banner.jpg';
 
 const collaborators = [
@@ -31,9 +31,13 @@ export function Home() {
       {/* Hero — full screen */}
       <section ref={heroSectionRef} className="overflow-hidden" style={{ position: 'relative', height: '100svh', backgroundColor: 'var(--foreground)' }}>
         <div ref={heroRef} className="absolute inset-0" style={{ height: '140%', top: '-20%' }}>
-          <img
+          <video
             src={heroImg}
-            alt=""
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
             className="w-full h-full object-cover"
             style={{ filter: 'saturate(0.85) brightness(0.8)', objectPosition: '50% 30%' }}
           />
@@ -231,7 +235,7 @@ export function Home() {
                         className="text-white/35 mb-2 tracking-widest uppercase"
                         style={{ fontSize: '0.55rem' }}
                       >
-                      {featured[1].year}
+                        {featured[1].year}
                       </p>
                       <h3
                         className="text-white"
@@ -269,7 +273,7 @@ export function Home() {
                         className="text-white/35 mb-2 tracking-widest uppercase"
                         style={{ fontSize: '0.55rem' }}
                       >
-                      {featured[2].year}
+                        {featured[2].year}
                       </p>
                       <h3
                         className="text-white"

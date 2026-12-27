@@ -102,15 +102,15 @@ export function Equipo() {
             </p>
           </FadeIn>
 
-          {/* Lead members — with portrait, 2 columns */}
-          <div className="grid grid-cols-2 gap-8 md:gap-10 mb-8">
-            {team.slice(0, 5).map((member, i) => (
+          {/* Team grid —5 columns, only the first members have portrait */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
+            {team.map((member, i) => (
               <motion.div
                 key={member.name}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: i * 0.04, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="group"
               >
                 {/* Portrait */}
@@ -129,70 +129,6 @@ export function Equipo() {
                 )}
 
                 {/* Info */}
-                <h3
-                  className="text-foreground mb-0.5"
-                  style={{
-                    fontFamily: 'var(--font-playfair)',
-                    fontSize: 'clamp(1.1rem, 2vw, 1.4rem)',
-                    fontWeight: 400,
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {member.name}
-                </h3>
-                <p
-                  className="text-accent mb-3"
-                  style={{ fontSize: 'var(--text-label-lg)', letterSpacing: '0.04em' }}
-                >
-                  {member.role}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Secondary members — name and role only, 3 columns */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-8">
-            {team.slice(5, 8).map((member, i) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="group"
-              >
-                <h3
-                  className="text-foreground mb-0.5"
-                  style={{
-                    fontFamily: 'var(--font-playfair)',
-                    fontSize: 'clamp(1.1rem, 2vw, 1.4rem)',
-                    fontWeight: 400,
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {member.name}
-                </h3>
-                <p
-                  className="text-accent mb-3"
-                  style={{ fontSize: 'var(--text-label-lg)', letterSpacing: '0.04em' }}
-                >
-                  {member.role}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Rest of the team — name and role only, 5 columns */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
-            {team.slice(8).map((member, i) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="group"
-              >
                 <h3
                   className="text-foreground mb-0.5"
                   style={{

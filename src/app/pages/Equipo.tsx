@@ -5,8 +5,8 @@ import { Recognitions } from '../components/Recognitions';
 import { useGsapParallax } from '../hooks/useGsapParallax';
 import { team } from '../data/team';
 
-import heroImg from '@/assets/team/hero.jpg';
-import bannerImg from '@/assets/team/banner.jpg';
+import heroImg from '@/assets/team/hero.webp';
+import bannerImg from '@/assets/team/banner.webp';
 
 export function Equipo() {
   const heroRef = useGsapParallax(90);
@@ -102,8 +102,9 @@ export function Equipo() {
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10 mb-8">
-            {team.slice(0, 3).map((member, i) => (
+          {/* Lead members — with portrait, 2 columns */}
+          <div className="grid grid-cols-2 gap-8 md:gap-10 mb-8">
+            {team.slice(0, 5).map((member, i) => (
               <motion.div
                 key={member.name}
                 initial={{ opacity: 0, y: 24 }}
@@ -113,17 +114,19 @@ export function Equipo() {
                 className="group"
               >
                 {/* Portrait */}
-                <div
-                  className="relative overflow-hidden bg-secondary mb-5 rounded-sm"
-                  style={{ aspectRatio: '3/4' }}
-                >
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy" style={{ filter: 'saturate(0.5) contrast(0.92) sepia(0.15)' }}
-                  />
-                </div>
+                {member.image && (
+                  <div
+                    className="relative overflow-hidden bg-secondary mb-5 rounded-sm"
+                    style={{ aspectRatio: '3/4' }}
+                  >
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy" style={{ filter: 'saturate(0.5) contrast(0.92) sepia(0.15)' }}
+                    />
+                  </div>
+                )}
 
                 {/* Info */}
                 <h3
@@ -147,30 +150,49 @@ export function Equipo() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
-            {team.slice(3).map((member, i) => (
+          {/* Secondary members — name and role only, 3 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-8">
+            {team.slice(5, 8).map((member, i) => (
               <motion.div
                 key={member.name}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: (i + 3) * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="group"
               >
-                {/* Portrait */}
-                <div
-                  className="relative overflow-hidden bg-secondary mb-5 rounded-sm"
-                  style={{ aspectRatio: '3/4' }}
+                <h3
+                  className="text-foreground mb-0.5"
+                  style={{
+                    fontFamily: 'var(--font-playfair)',
+                    fontSize: 'clamp(1.1rem, 2vw, 1.4rem)',
+                    fontWeight: 400,
+                    lineHeight: 1.2,
+                  }}
                 >
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy" style={{ filter: 'saturate(.8) contrast(0.9) sepia(0.5)' }}
-                  />
-                </div>
+                  {member.name}
+                </h3>
+                <p
+                  className="text-accent mb-3"
+                  style={{ fontSize: 'var(--text-label-lg)', letterSpacing: '0.04em' }}
+                >
+                  {member.role}
+                </p>
+              </motion.div>
+            ))}
+          </div>
 
-                {/* Info */}
+          {/* Rest of the team — name and role only, 5 columns */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
+            {team.slice(8).map((member, i) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className="group"
+              >
                 <h3
                   className="text-foreground mb-0.5"
                   style={{

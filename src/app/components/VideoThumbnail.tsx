@@ -21,7 +21,7 @@ function getVimeoId(url: string): string {
 
 async function getVimeoThumbnail(url: string): Promise<string | null> {
   try {
-    const res = await fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(url)}&width=640`);
+    const res = await fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(url)}&width=1280`);
     if (!res.ok) return null;
     const data = await res.json();
     return data.thumbnail_url ?? null;
@@ -30,11 +30,41 @@ async function getVimeoThumbnail(url: string): Promise<string | null> {
   }
 }
 
+function getYoutubePoster(id: string, onResult: (src: string) => void) {
+  const candidates = [
+    `https://img.youtube.com/vi/${id}/maxresdefault.jpg`,
+    `https://img.youtube.com/vi/${id}/hq720.jpg`,
+    `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
+    `https://img.youtube.com/vi/${id}/mqdefault.jpg`,
+  ];
+  let index = 0;
+
+  const tryNext = () => {
+    if (index >= candidates.length) return;
+    const src = candidates[index++];
+    const probe = new Image();
+    probe.onload = () => {
+      // YouTube devuelve una imagen diminuta cuando el tamaño pedido no existe
+      const minWidth = index <= 2 ? 640 : 320;
+      if (probe.naturalWidth >= minWidth) {
+        onResult(src);
+      } else {
+        tryNext();
+      }
+    };
+    probe.onerror = tryNext;
+    probe.src = src;
+  };
+
+  tryNext();
+}
+
 export function VideoThumbnail({ type, url, title, thumbnail, onClick }: VideoThumbnailProps) {
   const [hovered, setHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mp4Poster, setMp4Poster] = useState<string | null>(null);
   const [vimeoPoster, setVimeoPoster] = useState<string | null>(null);
+  const [youtubePoster, setYoutubePoster] = useState<string | null>(null);
 
   useEffect(() => {
     if (type === 'vimeo' && !thumbnail && !vimeoPoster) {
@@ -42,8 +72,14 @@ export function VideoThumbnail({ type, url, title, thumbnail, onClick }: VideoTh
     }
   }, [type, url, thumbnail, vimeoPoster]);
 
+  useEffect(() => {
+    if (type !== 'youtube' || thumbnail || youtubePoster) return;
+    const id = getYoutubeId(url);
+    if (id) getYoutubePoster(id, setYoutubePoster);
+  }, [type, url, thumbnail, youtubePoster]);
+
   const posterSrc = type === 'youtube'
-    ? (thumbnail || `https://img.youtube.com/vi/${getYoutubeId(url)}/mqdefault.jpg`)
+    ? (thumbnail || youtubePoster || `https://img.youtube.com/vi/${getYoutubeId(url)}/mqdefault.jpg`)
     : type === 'vimeo'
       ? (thumbnail || vimeoPoster)
       : (thumbnail || mp4Poster);
@@ -90,7 +126,7 @@ export function VideoThumbnail({ type, url, title, thumbnail, onClick }: VideoTh
           alt={title}
           className="w-full h-full object-cover"
           loading="lazy"
-          animate={{ scale: hovered ? 1.045 : 1 }}
+          animate={{ scale: hovered ? 1.1 : 1.05 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         />
       )}

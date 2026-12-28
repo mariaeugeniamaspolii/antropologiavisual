@@ -56,6 +56,15 @@ export const projects: Project[] = [
     relatedSlugs: ['viviendo-a-monte', 'voces-nuevo-berlin'],
     featured: true,
     links: [],
+    videos: [
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=GzrdosWytXQ', title: 'Arqueología en realidad virtual' },
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=UOcNdqXS2Vg', title: 'Investigar es seguir la huella' },
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=6SN6RFJUpnQ', title: 'Una forma de escritura' },
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=xZnZPWw1lJA', title: 'Memorias Invisibilizadas' },
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=Z2KEucTXFl4', title: 'Más allá de los que llegaron en los barcos' },
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=wIihMYmtk2w', title: 'Investigar a nuestros prehistóricos pobladores para trazar nuevas huellas' },
+      { type: 'youtube', url: 'https://www.youtube.com/watch?v=H0M_aLa4TV8', title: 'Técnicas y sentidos de los grabados en piedra' },
+    ],
   },
   {
     id: 2,
